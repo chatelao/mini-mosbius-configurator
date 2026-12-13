@@ -26,9 +26,6 @@ jobs:
   simulate:
     name: ${{ matrix.platform }} / ${{ matrix.example }}
     runs-on: ubuntu-latest
-    container:
-      image: hpretl/iic-osic-tools:2026.05
-      options: --user root
     strategy:
       fail-fast: false
       matrix:
@@ -37,7 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run simulation and extract metrics
-        run: sh tools/report/run_platform_sim.sh "${{ matrix.platform }}" "${{ matrix.example }}"
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work hpretl/iic-osic-tools:2026.05 \
+            --skip bash -lc 'sh tools/report/run_platform_sim.sh "${{ matrix.platform }}" "${{ matrix.example }}"'
       - name: Upload simulation data
         uses: actions/upload-artifact@v4
         with:
@@ -48,13 +47,12 @@ jobs:
   switch-ron:
     name: Switch Ron(V) characterization
     runs-on: ubuntu-latest
-    container:
-      image: hpretl/iic-osic-tools:2026.05
-      options: --user root
     steps:
       - uses: actions/checkout@v4
       - name: Run analog switch Ron(V) sweep
-        run: python3 tools/report/sim_switch_ron.py
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work hpretl/iic-osic-tools:2026.05 \
+            --skip bash -lc 'python3 tools/report/sim_switch_ron.py'
       - name: Upload switch Ron data
         uses: actions/upload-artifact@v4
         with:
