@@ -1,0 +1,7 @@
+* ngspice startup flags for GlobalFoundries GF180MCU (gf180mcuD)
+set ngbehavior=hsa
+set ng_nomodcheck
+set num_threads=8
+option noinit
+option gminsteps=0
+option srcsteps=0

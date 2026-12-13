@@ -1,6 +1,9 @@
 # Routing output: <name>.mosbius.json and anything else generated.
 build/
 build_cmos5l/
+build_gf180/
+build_report/
+ttgf-mini-mosbius/
 __pycache__/
 *.pyc
 .pytest_cache/

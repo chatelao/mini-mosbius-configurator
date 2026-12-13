@@ -1,0 +1,118 @@
+name: Cross-Platform Comparison Report
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'mosbius/**'
+      - 'xschem/**'
+      - 'examples/**'
+      - 'tools/sim/**'
+      - 'tools/report/**'
+      - 'docs/report/**'
+      - '.github/workflows/comparison-report.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-comparison-report"
+  cancel-in-progress: false
+
+jobs:
+  simulate:
+    name: ${{ matrix.platform }} / ${{ matrix.example }}
+    runs-on: ubuntu-latest
+    container:
+      image: hpretl/iic-osic-tools:2026.05
+      options: --user root
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [sky130_tnt, sky130_kang, gf180, cmos5l]
+        example: [inverter, ring, diffamp, pdiffamp, srlatch, otabuf, currentsource]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run simulation and extract metrics
+        run: sh tools/report/run_platform_sim.sh "${{ matrix.platform }}" "${{ matrix.example }}"
+      - name: Upload simulation data
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-${{ matrix.platform }}-${{ matrix.example }}
+          path: build_report/data
+          retention-days: 14
+
+  switch-ron:
+    name: Switch Ron(V) characterization
+    runs-on: ubuntu-latest
+    container:
+      image: hpretl/iic-osic-tools:2026.05
+      options: --user root
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run analog switch Ron(V) sweep
+        run: python3 tools/report/sim_switch_ron.py
+      - name: Upload switch Ron data
+        uses: actions/upload-artifact@v4
+        with:
+          name: switch-ron
+          path: build_report/data
+          retention-days: 14
+
+  build-pdf:
+    name: Generate plots and compile Typst PDF
+    needs: [simulate, switch-ron]
+    if: always()
+    runs-on: ubuntu-latest
+    outputs:
+      page_ready: ${{ steps.prep.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download simulation & Ron artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: build_report/data
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python plotting dependencies
+        run: pip install --quiet matplotlib numpy
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: 0.15.x
+      - name: Generate plots and compile Typst PDF
+        run: |
+          sh tools/report/build_pdf.sh
+          python3 tools/report/build_pages.py
+      - name: Upload comparison report PDF & JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: mini-mosbius-platform-comparison
+          path: |
+            build_report/mini_mosbius_platform_comparison.pdf
+            build_report/report_data.json
+            build_report/figures/
+          retention-days: 90
+      - id: prep
+        run: echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Upload GitHub Pages artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build_report/pages
+
+  deploy-pages:
+    name: Deploy report to GitHub Pages
+    needs: build-pdf
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

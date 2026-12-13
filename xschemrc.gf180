@@ -1,0 +1,19 @@
+# xschem configuration for GlobalFoundries GF180MCU simulations in this repo.
+set mosbius_root [file dirname [file normalize [info script]]]
+
+if {[info exists env(PDK_ROOT)]} {
+    set mosbius_pdk_root $env(PDK_ROOT)
+} else {
+    set mosbius_pdk_root /foss/pdks
+}
+set env(PDK) gf180mcuD
+source $mosbius_pdk_root/gf180mcuD/libs.tech/xschem/xschemrc
+
+append XSCHEM_LIBRARY_PATH :[file join $mosbius_root xschem mosbius_lib_gf180]
+
+set netlist_dir [file join $mosbius_root build_gf180]
+
+proc mosbius_routed_include {path} {
+    set abs [file normalize $path]
+    return ".include $abs"
+}

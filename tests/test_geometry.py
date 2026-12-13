@@ -77,9 +77,11 @@ def test_the_two_parts_differ_by_the_documented_ratio():
 @pytest.mark.parametrize("key", sorted(CHIPS))
 def test_every_part_divides_every_width_in_use_exactly(key):
     """A finger count has to be a whole number. 30, 60 and 120 um are the
-    three PMOS widths the ideal library builds."""
-    per_finger = CHIPS[key].pmos_width_per_finger
-    for width in (30, 60, 120):
+    three PMOS widths on Sky130/IHP; GF180 scales those 1.5x to 45, 90, 180."""
+    chip = CHIPS[key]
+    per_finger = chip.pmos_width_per_finger
+    widths = (45, 90, 180) if chip.pdk == "gf180mcuD" else (30, 60, 120)
+    for width in widths:
         fingers = width / per_finger
         assert fingers == int(fingers), (
             f"{key}: W={width} um gives {fingers} fingers at "

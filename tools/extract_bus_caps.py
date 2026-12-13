@@ -70,6 +70,8 @@ _PASS_FET_MODELS = (
     "sky130_fd_pr__pfet_g5v0d10v5",
     "sg13_hv_nmos",
     "sg13_hv_pmos",
+    "nfet_05v0",
+    "pfet_05v0",
 )
 
 _RAILS = ("VGND", "VAPWR", "VDPWR", "VSUBS", "0")

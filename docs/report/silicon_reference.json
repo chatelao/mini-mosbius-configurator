@@ -1,0 +1,74 @@
+{
+  "notes": "Published silicon measurements from PARTS.md and examples/*/README.md (all SKY130 ttsky25a dies).",
+  "sky130_tnt": {
+    "inverter": {
+      "vtrip_v": 1.599,
+      "peak_gain": -16.90,
+      "trise_ns": 38.84
+    },
+    "ring": {
+      "freq_mhz": 39.60,
+      "vpp_v": 1.750
+    },
+    "diffamp": {
+      "gain_avg": 16.19,
+      "vout_base_v": 2.07
+    },
+    "pdiffamp": {
+      "gain_avg": 17.82
+    },
+    "srlatch": {
+      "q_high_v": 3.3079,
+      "q_low_v": 0.0000,
+      "treset_ns": 24.46
+    },
+    "otabuf": {
+      "slope": 0.9476,
+      "off_mid_mv": 9.3
+    },
+    "currentsource": {
+      "i_source_ua": 191.3,
+      "i_sink_ua": -220.4,
+      "rout_source_kohm": 120.0,
+      "rout_sink_kohm": 107.0
+    }
+  },
+  "sky130_kang": {
+    "inverter": {
+      "vtrip_v": 1.614,
+      "peak_gain": -17.1
+    },
+    "ring": {
+      "freq_mhz": 44.61,
+      "vpp_v": 1.159
+    },
+    "diffamp": {
+      "gain_avg": 17.91,
+      "vout_base_v": 2.007
+    },
+    "pdiffamp": {
+      "gain_avg": 18.10,
+      "vout_base_v": 1.097
+    },
+    "srlatch": {
+      "q_high_v": 3.309,
+      "q_low_v": 0.000,
+      "treset_ns": 27.95
+    },
+    "otabuf": {
+      "slope": 0.9538
+    },
+    "currentsource": {
+      "i_source_ua": 213.3,
+      "i_sink_ua": -200.5,
+      "rout_source_kohm": 83.7,
+      "rout_sink_kohm": 87.4
+    }
+  },
+  "gf180": {
+    "note": "Tapeout on ttboat26 — silicon bring-up pending"
+  },
+  "cmos5l": {
+    "note": "Target shuttle ttihp27a — pre-tapeout simulation"
+  }
+}

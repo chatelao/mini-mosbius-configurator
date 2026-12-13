@@ -714,7 +714,49 @@ CMOS5L = Chip(
 )
 
 
-CHIPS: dict[str, Chip] = {chip.key: chip for chip in (TNT, KANG, CMOS5L)}
+# Extracted from ttgf-mini-mosbius/mag/tt_um_tnt_mosbius.mag via tools/extract_bus_caps.py
+# (all 12 rows verified against the 192-bit bit map).
+_GF180_BUS_WIRE_CAP: dict[str, float] = {
+    "bus_A[1]": 2658.90e-15,
+    "bus_A[2]": 2737.90e-15,
+    "bus_A[3]": 2624.01e-15,
+    "bus_A[4]": 2342.99e-15,
+    "bus_A[5]": 2218.04e-15,
+    "bus_A[6]": 2326.58e-15,
+    "bus_B[1]": 2822.08e-15,
+    "bus_B[2]": 2712.97e-15,
+    "bus_B[3]": 2683.06e-15,
+    "bus_B[4]": 2243.00e-15,
+    "bus_B[5]": 2339.22e-15,
+    "bus_B[6]": 2333.32e-15,
+}
+
+
+GF180 = Chip(
+    key="gf180",
+    macro="tt_um_tnt_mosbius_gf180",
+    title="GlobalFoundries GF180MCU mini-MOSbius",
+    num_bits=tnt_bits.NUM_BITS,
+    matrix_bits=tnt_bits.MATRIX_BITS,
+    setting_bits=tnt_bits.DEVICE_SETTING_BITS,
+    pins=TNT.pins,
+    device_terminals=TNT.device_terminals,
+    bus_wire_cap=_GF180_BUS_WIRE_CAP,
+    device_library=DATA_DIR / "gf180_device_library.spice",
+    pmos_width_per_finger=11.25,
+    bulk_follows_source=False,
+    ibias_ua=0,
+    ota_amplifier_bits=(("ctrl_otan_mode", 0),),
+    ota_setting_fields=TNT.ota_setting_fields,
+    absent_terminals={},
+    ua_index=TNT.ua_index,
+    reset_via="project",
+    vdpwr=3.3,
+    pdk="gf180mcuD",
+)
+
+
+CHIPS: dict[str, Chip] = {chip.key: chip for chip in (TNT, KANG, GF180, CMOS5L)}
 CHIP_BY_MACRO: dict[str, Chip] = {chip.macro: chip for chip in CHIPS.values()}
 
 # What the rest of the toolchain assumes when nothing says otherwise. This is

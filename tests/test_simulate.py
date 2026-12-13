@@ -386,3 +386,20 @@ def test_cmos5l_wrapper_contains_sg13_devices_and_lv2hv():
     assert "sky130_fd_pr" not in text
     assert text.count("\nRcfg") == 196
     assert text.count("\nCwire") == 12
+
+
+def test_gf180_wrapper_contains_05v0_devices_and_lv2hv():
+    from mosbius.chips import GF180, chip_for_macro
+
+    assert chip_for_macro("tt_um_tnt_mosbius_gf180") is GF180
+    assert GF180.vdpwr == 3.3
+    assert GF180.pdk == "gf180mcuD"
+    config = SwitchConfig(bits=frozenset(), chip=GF180)
+    text = render_mosbius_wrapper(config, "inverter")
+    assert ".subckt inverter_routed ibias ua1 ua2 ua3 ua4 ua5 VAPWR VDPWR VGND" in text
+    assert ".subckt asw_5v0" in text
+    assert ".subckt lv2hv" in text
+    assert "nfet_05v0" in text
+    assert "sky130_fd_pr" not in text
+    assert text.count("\nRcfg") == 192
+    assert text.count("\nCwire") == 12
