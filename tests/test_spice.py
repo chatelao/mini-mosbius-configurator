@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import pytest
 
-from mosbius.chips import KANG, TNT
+from mosbius.chips import CMOS5L, KANG, TNT
 
 ALL_BITS = TNT.all_bits
 BUS_WIRE_CAPACITANCE_F = TNT.bus_wire_cap
@@ -149,7 +149,7 @@ def _mosbius_block_ports(chip):
     raise AssertionError(f"{chip.key}: no .subckt mosbius in its device library")
 
 
-@pytest.mark.parametrize("chip", [TNT, KANG], ids=lambda c: c.key)
+@pytest.mark.parametrize("chip", [TNT, KANG, CMOS5L], ids=lambda c: c.key)
 def test_every_config_tie_names_a_real_block_pin(chip):
     ports = _mosbius_block_ports(chip)
     text = render_config_spice(SwitchConfig(bits=frozenset(), chip=chip))
@@ -164,7 +164,7 @@ def test_every_config_tie_names_a_real_block_pin(chip):
     )
 
 
-@pytest.mark.parametrize("chip", [TNT, KANG], ids=lambda c: c.key)
+@pytest.mark.parametrize("chip", [TNT, KANG, CMOS5L], ids=lambda c: c.key)
 def test_every_config_pin_of_the_block_is_tied(chip):
     ports = _mosbius_block_ports(chip)
     text = render_config_spice(SwitchConfig(bits=frozenset(), chip=chip))

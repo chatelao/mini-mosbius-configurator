@@ -62,9 +62,15 @@ from mosbius.chips import CHIPS, Chip  # noqa: E402
 # magic writes capacitor values with an ngspice SI suffix.
 _SUFFIX = {"": 1.0, "a": 1e-18, "f": 1e-15, "p": 1e-12, "n": 1e-9, "u": 1e-6}
 
-# The pass transistors inside `tt_asw_3v3`. Every matrix connection is one of
-# these, so they are the only devices that say anything about bus topology.
-_PASS_FET_MODELS = ("sky130_fd_pr__nfet_g5v0d10v5", "sky130_fd_pr__pfet_g5v0d10v5")
+# The pass transistors inside `tt_asw_3v3` / `mosbius_asw_3v3`. Every matrix
+# connection is one of these, so they are the only devices that say anything
+# about bus topology.
+_PASS_FET_MODELS = (
+    "sky130_fd_pr__nfet_g5v0d10v5",
+    "sky130_fd_pr__pfet_g5v0d10v5",
+    "sg13_hv_nmos",
+    "sg13_hv_pmos",
+)
 
 _RAILS = ("VGND", "VAPWR", "VDPWR", "VSUBS", "0")
 
@@ -92,7 +98,7 @@ class Netlist:
             if not line or line[0] in "*.+":
                 continue
             f = line.split()
-            if line[0] in "Xx" and len(f) >= 6 and f[5] in _PASS_FET_MODELS:
+            if line[0] in "XxMm" and len(f) >= 6 and f[5] in _PASS_FET_MODELS:
                 self.switches.append((f[1], f[3]))  # drain, source
             elif line[0] in "Cc" and len(f) >= 4:
                 value = parse_value(f[3])

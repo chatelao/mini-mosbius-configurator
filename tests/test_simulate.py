@@ -369,3 +369,20 @@ def test_a_routing_with_no_part_recorded_still_simulates(tmp_path):
     name, text = simulate_from_routed_json(path, TNT)
     assert name == "design"
     assert ".param pmos_width_per_finger=7.5" in text
+
+
+def test_cmos5l_wrapper_contains_sg13_devices_and_lv2hv():
+    from mosbius.chips import CMOS5L, chip_for_macro
+
+    assert chip_for_macro("tt_um_mosbius_cmos5l") is CMOS5L
+    assert CMOS5L.vdpwr == 1.2
+    assert CMOS5L.pdk == "ihp-sg13cmos5l"
+    config = SwitchConfig(bits=frozenset(), chip=CMOS5L)
+    text = render_mosbius_wrapper(config, "inverter")
+    assert ".subckt inverter_routed ibias ua1 ua2 ua3 ua4 ua5 VAPWR VDPWR VGND" in text
+    assert ".subckt mosbius_asw_3v3" in text
+    assert ".subckt lv2hv" in text
+    assert "sg13_hv_nmos" in text
+    assert "sky130_fd_pr" not in text
+    assert text.count("\nRcfg") == 196
+    assert text.count("\nCwire") == 12

@@ -161,6 +161,8 @@ class Chip:
     # so it also has to be held high for the whole shift.
     reset_via: str
     num_rows: int = 6
+    vdpwr: float = 1.8
+    pdk: str = "sky130A"
 
     # -- identity -----------------------------------------------------------
 
@@ -668,7 +670,51 @@ KANG = Chip(
 )
 
 
-CHIPS: dict[str, Chip] = {chip.key: chip for chip in (TNT, KANG)}
+# Extracted from tt-ihp27a-cmos5l-minimosbius/mag/tt_um_mosbius.mag via tools/extract_bus_caps.py
+# (all 12 rows verified against the 196-bit bit map).
+_CMOS5L_BUS_WIRE_CAP: dict[str, float] = {
+    "bus_A[1]": 829.70e-15,
+    "bus_A[2]": 877.36e-15,
+    "bus_A[3]": 762.87e-15,
+    "bus_A[4]": 599.59e-15,
+    "bus_A[5]": 512.96e-15,
+    "bus_A[6]": 385.68e-15,
+    "bus_B[1]": 618.54e-15,
+    "bus_B[2]": 720.99e-15,
+    "bus_B[3]": 628.27e-15,
+    "bus_B[4]": 473.25e-15,
+    "bus_B[5]": 403.63e-15,
+    "bus_B[6]": 299.83e-15,
+}
+
+
+CMOS5L = Chip(
+    key="cmos5l",
+    macro="tt_um_mosbius_cmos5l",
+    title="IHP SG13CMOS5L mini-MOSbius",
+    num_bits=kang_bits.NUM_BITS,
+    matrix_bits=kang_bits.MATRIX_BITS,
+    setting_bits=kang_bits.DEVICE_SETTING_BITS,
+    pins=KANG.pins,
+    device_terminals=KANG.device_terminals,
+    bus_wire_cap=_CMOS5L_BUS_WIRE_CAP,
+    device_library=DATA_DIR / "cmos5l_device_library.spice",
+    pmos_width_per_finger=5.0,
+    # NMOS bulk is tied to VGND (no deep n-well in SG13CMOS5L); PMOS bulk-to-source
+    # is wired directly in xschem/mosbius_lib_cmos5l/mosbius_pmos.sch.
+    bulk_follows_source=False,
+    ibias_ua=5,
+    ota_amplifier_bits=(),
+    ota_setting_fields=KANG.ota_setting_fields,
+    absent_terminals=KANG.absent_terminals,
+    ua_index=KANG.ua_index,
+    reset_via="ui2",
+    vdpwr=1.2,
+    pdk="ihp-sg13cmos5l",
+)
+
+
+CHIPS: dict[str, Chip] = {chip.key: chip for chip in (TNT, KANG, CMOS5L)}
 CHIP_BY_MACRO: dict[str, Chip] = {chip.macro: chip for chip in CHIPS.values()}
 
 # What the rest of the toolchain assumes when nothing says otherwise. This is
