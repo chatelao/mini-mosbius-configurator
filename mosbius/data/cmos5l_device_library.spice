@@ -422,8 +422,8 @@ x1[1] VGND VDPWR VAPWR cfg_bus_ext[1] pad_ua1 bus_A[1] mosbius_asw_3v3
 *.iopin pin
 *.iopin mod
 *.iopin VGND
-XM1 net3 VAPWR mod net4 sg13_hv_nmos w=131.22u l=0.45u ng=9 m=1 mm_ok=1
-XM2 net3 VGND mod net5 sg13_hv_pmos w=375.44u l=0.40u ng=19 m=1 mm_ok=1
+XM1 net3 VAPWR mod VGND sg13_hv_nmos w=131.22u l=0.45u ng=9
+XM2 net3 VGND mod VAPWR sg13_hv_pmos w=375.44u l=0.40u ng=19
 C1 pin VGND 2p
 V1 VAPWR VGND 3.3
 R1 net1 pin 1
@@ -431,8 +431,8 @@ L1 net2 net1 1n
 C2 net2 VGND 3p
 R2 net3 net2 50
 C3 mod VGND 250f
-XM3 net3 VGND VGND net6 sg13_hv_nmos w=131.22u l=0.45u ng=9 m=15 mm_ok=1
-XM4 net3 VAPWR VGND net7 sg13_hv_pmos w=375.44u l=0.40u ng=19 m=15 mm_ok=1
+XM3 net3 VGND VGND VGND sg13_hv_nmos w=131.22u l=0.45u ng=9 m=15
+XM4 net3 VAPWR VGND VAPWR sg13_hv_pmos w=375.44u l=0.40u ng=19 m=15
 .ends
 
 .subckt mosbius_asw_3v3 VGND VDPWR VAPWR ctrl mod bus
@@ -443,8 +443,8 @@ XM4 net3 VAPWR VGND net7 sg13_hv_pmos w=375.44u l=0.40u ng=19 m=15 mm_ok=1
 *.iopin VAPWR
 *.iopin bus
 x1 VGND VDPWR VAPWR ctrl tgon_p tgon_n lv2hv
-XM1 mod tgon_n bus VAPWR sg13_hv_pmos w=60u l=0.40u ng=8 m=1 mm_ok=1
-XM2 bus tgon_p mod VGND sg13_hv_nmos w=24u l=0.45u ng=4 m=1 mm_ok=1
+XM1 mod tgon_n bus VAPWR sg13_hv_pmos w=60u l=0.40u ng=8
+XM2 bus tgon_p mod VGND sg13_hv_nmos w=24u l=0.45u ng=4
 .ends
 
 .subckt lv2hv VGND VDPWR VAPWR in out_p out_n
@@ -454,20 +454,20 @@ XM2 bus tgon_p mod VGND sg13_hv_nmos w=24u l=0.45u ng=4 m=1 mm_ok=1
 *.iopin VDPWR
 *.opin out_p
 *.opin out_n
-XM1 in_n in VGND VGND sg13_lv_nmos w=0.75u l=0.13u ng=1 m=1 mm_ok=1
-XM2 in_n in VDPWR VDPWR sg13_lv_pmos w=1.5u l=0.13u ng=1 m=1 mm_ok=1
-XM11 in_p in_n VGND VGND sg13_lv_nmos w=0.75u l=0.13u ng=1 m=1 mm_ok=1
-XM12 in_p in_n VDPWR VDPWR sg13_lv_pmos w=1.5u l=0.13u ng=1 m=1 mm_ok=1
-XM3 i_n in_p VGND VGND sg13_hv_nmos w=1.4u l=0.45u ng=2 m=1 mm_ok=1
-XM4 i_p in_n VGND VGND sg13_hv_nmos w=1.4u l=0.45u ng=2 m=1 mm_ok=1
-XM5 i_n i_p net2 VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1 m=1 mm_ok=1
-XM6 i_p i_n net1 VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1 m=1 mm_ok=1
-XM7 out_p i_n VGND VGND sg13_hv_nmos w=0.7u l=0.45u ng=1 m=1 mm_ok=1
-XM8 out_p i_n VAPWR VAPWR sg13_hv_pmos w=1.4u l=0.4u ng=2 m=1 mm_ok=1
-XM9 out_n i_p VGND VGND sg13_hv_nmos w=0.7u l=0.45u ng=1 m=1 mm_ok=1
-XM10 out_n i_p VAPWR VAPWR sg13_hv_pmos w=1.4u l=0.4u ng=2 m=1 mm_ok=1
-XM13 net2 i_n VAPWR VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1 m=1 mm_ok=1
-XM14 net1 i_p VAPWR VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1 m=1 mm_ok=1
+XM1 in_n in VGND VGND sg13_lv_nmos w=0.75u l=0.13u ng=1
+XM2 in_n in VDPWR VDPWR sg13_lv_pmos w=1.5u l=0.13u ng=1
+XM11 in_p in_n VGND VGND sg13_lv_nmos w=0.75u l=0.13u ng=1
+XM12 in_p in_n VDPWR VDPWR sg13_lv_pmos w=1.5u l=0.13u ng=1
+XM3 i_n in_p VGND VGND sg13_hv_nmos w=1.4u l=0.45u ng=2
+XM4 i_p in_n VGND VGND sg13_hv_nmos w=1.4u l=0.45u ng=2
+XM5 i_n i_p net2 VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1
+XM6 i_p i_n net1 VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1
+XM7 out_p i_n VGND VGND sg13_hv_nmos w=0.7u l=0.45u ng=1
+XM8 out_p i_n VAPWR VAPWR sg13_hv_pmos w=1.4u l=0.4u ng=2
+XM9 out_n i_p VGND VGND sg13_hv_nmos w=0.7u l=0.45u ng=1
+XM10 out_n i_p VAPWR VAPWR sg13_hv_pmos w=1.4u l=0.4u ng=2
+XM13 net2 i_n VAPWR VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1
+XM14 net1 i_p VAPWR VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1
 .ends
 
 .subckt mirror_n VAPWR VDPWR ibias iout_fixed iout_1 iout_2 ictrl_1[1] ictrl_1[0] ictrl_2[1] ictrl_2[0] GND
@@ -480,19 +480,19 @@ XM14 net1 i_p VAPWR VAPWR sg13_hv_pmos w=0.7u l=0.4u ng=1 m=1 mm_ok=1
 *.iopin VAPWR
 *.iopin VDPWR
 *.iopin GND
-XM1 ibias ibias GND GND sg13_hv_nmos w=10u l=1u ng=2 m=1 mm_ok=1
-XM2 iout_fixed ibias GND GND sg13_hv_nmos w=10u l=1u ng=2 m=1 mm_ok=1
-XM6 i1_1x ibias GND GND sg13_hv_nmos w=10u l=1u ng=2 m=1 mm_ok=1
-XM8 iout_1 ibias GND GND sg13_hv_nmos w=10u l=1u ng=2 m=1 mm_ok=1
-XM10 i1_2x ibias GND GND sg13_hv_nmos w=20u l=1u ng=4 m=1 mm_ok=1
+XM1 ibias ibias GND GND sg13_hv_nmos w=10u l=1u ng=2
+XM2 iout_fixed ibias GND GND sg13_hv_nmos w=10u l=1u ng=2
+XM6 i1_1x ibias GND GND sg13_hv_nmos w=10u l=1u ng=2
+XM8 iout_1 ibias GND GND sg13_hv_nmos w=10u l=1u ng=2
+XM10 i1_2x ibias GND GND sg13_hv_nmos w=20u l=1u ng=4
 x4 GND VDPWR VAPWR ictrl_1[0] i1_1x iout_1 mosbius_asw_3v3
 x5 GND VDPWR VAPWR ictrl_1[1] i1_2x iout_1 mosbius_asw_3v3
-XM14 i2_1x ibias GND GND sg13_hv_nmos w=10u l=1u ng=2 m=1 mm_ok=1
-XM16 iout_2 ibias GND GND sg13_hv_nmos w=10u l=1u ng=2 m=1 mm_ok=1
-XM18 i2_2x ibias GND GND sg13_hv_nmos w=20u l=1u ng=4 m=1 mm_ok=1
+XM14 i2_1x ibias GND GND sg13_hv_nmos w=10u l=1u ng=2
+XM16 iout_2 ibias GND GND sg13_hv_nmos w=10u l=1u ng=2
+XM18 i2_2x ibias GND GND sg13_hv_nmos w=20u l=1u ng=4
 x1 GND VDPWR VAPWR ictrl_2[0] i2_1x iout_2 mosbius_asw_3v3
 x2 GND VDPWR VAPWR ictrl_2[1] i2_2x iout_2 mosbius_asw_3v3
-XM4 GND GND GND GND sg13_hv_nmos w=20u l=1u ng=4 m=1 mm_ok=1
+XM4 GND GND GND GND sg13_hv_nmos w=20u l=1u ng=4
 .ends
 
 .subckt mirror_p VAPWR VDPWR ibias iout_1 iout_2 ictrl_1[1] ictrl_1[0] ictrl_2[1] ictrl_2[0] GND
@@ -508,15 +508,15 @@ x4 GND VDPWR VAPWR ictrl_1[0] i1_1x iout_1 mosbius_asw_3v3
 x5 GND VDPWR VAPWR ictrl_1[1] i1_2x iout_1 mosbius_asw_3v3
 x1 GND VDPWR VAPWR ictrl_2[0] i2_1x iout_2 mosbius_asw_3v3
 x2 GND VDPWR VAPWR ictrl_2[1] i2_2x iout_2 mosbius_asw_3v3
-XM3 iout_1 ibias VAPWR VAPWR sg13_hv_pmos w=30u l=1u ng=6 m=1 mm_ok=1
-XM4 ibias ibias VAPWR VAPWR sg13_hv_pmos w=30u l=1u ng=6 m=1 mm_ok=1
-XM5 i1_1x ibias VAPWR VAPWR sg13_hv_pmos w=30u l=1u ng=6 m=1 mm_ok=1
-XM7 i1_2x ibias VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12 m=1 mm_ok=1
-XM1 iout_2 ibias VAPWR VAPWR sg13_hv_pmos w=30u l=1u ng=6 m=1 mm_ok=1
-XM2 i2_1x ibias VAPWR VAPWR sg13_hv_pmos w=30u l=1u ng=6 m=1 mm_ok=1
-XM6 i2_2x ibias VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12 m=1 mm_ok=1
-XM8 VAPWR VAPWR VAPWR VAPWR sg13_hv_pmos w=40u l=1u ng=8 m=1 mm_ok=1
-XM9 VAPWR ibias VAPWR VAPWR sg13_hv_pmos w=5u l=1u ng=1 m=1 mm_ok=1
+XM3 iout_1 ibias VAPWR VAPWR sg13_hv_pmos w=30u l=1u ng=6
+XM4 ibias ibias VAPWR VAPWR sg13_hv_pmos w=30u l=1u ng=6
+XM5 i1_1x ibias VAPWR VAPWR sg13_hv_pmos w=30u l=1u ng=6
+XM7 i1_2x ibias VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12
+XM1 iout_2 ibias VAPWR VAPWR sg13_hv_pmos w=30u l=1u ng=6
+XM2 i2_1x ibias VAPWR VAPWR sg13_hv_pmos w=30u l=1u ng=6
+XM6 i2_2x ibias VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12
+XM8 VAPWR VAPWR VAPWR VAPWR sg13_hv_pmos w=40u l=1u ng=8
+XM9 VAPWR ibias VAPWR VAPWR sg13_hv_pmos w=5u l=1u ng=1
 .ends
 
 .subckt diff_n VAPWR VDPWR outp outm inp inm ctrl_tail[1] ctrl_tail[0] ctrl_source vbias GND
@@ -530,15 +530,15 @@ XM9 VAPWR ibias VAPWR VAPWR sg13_hv_pmos w=5u l=1u ng=1 m=1 mm_ok=1
 *.ipin inm
 *.iopin outp
 *.iopin outm
-XM1 outp inp itail GND sg13_hv_nmos w=40u l=0.5u ng=8 m=1 mm_ok=1
-XM2 outm inm itail GND sg13_hv_nmos w=40u l=0.5u ng=8 m=1 mm_ok=1
-XM6 itail_1x vbias GND GND sg13_hv_nmos w=20u l=1u ng=4 m=1 mm_ok=1
-XM8 itail vbias GND GND sg13_hv_nmos w=20u l=1u ng=4 m=1 mm_ok=1
-XM10 itail_2x vbias GND GND sg13_hv_nmos w=40u l=1u ng=8 m=1 mm_ok=1
+XM1 outp inp itail GND sg13_hv_nmos w=40u l=0.5u ng=8
+XM2 outm inm itail GND sg13_hv_nmos w=40u l=0.5u ng=8
+XM6 itail_1x vbias GND GND sg13_hv_nmos w=20u l=1u ng=4
+XM8 itail vbias GND GND sg13_hv_nmos w=20u l=1u ng=4
+XM10 itail_2x vbias GND GND sg13_hv_nmos w=40u l=1u ng=8
 x4 GND VDPWR VAPWR ctrl_tail[0] itail_1x itail mosbius_asw_3v3
 x5 GND VDPWR VAPWR ctrl_tail[1] itail_2x itail mosbius_asw_3v3
 x1 GND VDPWR VAPWR ctrl_source itail GND mosbius_asw_3v3
-XM3 itail itail itail GND sg13_hv_nmos w=10u l=0.5u ng=2 m=1 mm_ok=1
+XM3 itail itail itail GND sg13_hv_nmos w=10u l=0.5u ng=2
 .ends
 
 .subckt diff_p VAPWR VDPWR outp outm inp inm ctrl_tail[1] ctrl_tail[0] ctrl_source vbias GND
@@ -555,12 +555,12 @@ XM3 itail itail itail GND sg13_hv_nmos w=10u l=0.5u ng=2 m=1 mm_ok=1
 x4 GND VDPWR VAPWR ctrl_tail[0] itail_1x itail mosbius_asw_3v3
 x5 GND VDPWR VAPWR ctrl_tail[1] itail_2x itail mosbius_asw_3v3
 x1 GND VDPWR VAPWR ctrl_source itail VAPWR mosbius_asw_3v3
-XM3 outp inp itail itail sg13_hv_pmos w=120u l=0.5u ng=24 m=1 mm_ok=1
-XM4 outm inm itail itail sg13_hv_pmos w=120u l=0.5u ng=24 m=1 mm_ok=1
-XM1 itail vbias VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12 m=1 mm_ok=1
-XM5 itail_1x vbias VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12 m=1 mm_ok=1
-XM7 itail_2x vbias VAPWR VAPWR sg13_hv_pmos w=120u l=1u ng=24 m=1 mm_ok=1
-XM2 itail itail itail itail sg13_hv_pmos w=20u l=0.5u ng=4 m=1 mm_ok=1
+XM3 outp inp itail itail sg13_hv_pmos w=120u l=0.5u ng=24
+XM4 outm inm itail itail sg13_hv_pmos w=120u l=0.5u ng=24
+XM1 itail vbias VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12
+XM5 itail_1x vbias VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12
+XM7 itail_2x vbias VAPWR VAPWR sg13_hv_pmos w=120u l=1u ng=24
+XM2 itail itail itail itail sg13_hv_pmos w=20u l=0.5u ng=4
 .ends
 
 .subckt nmos_prog VAPWR VDPWR Vd Vg Vs ctrl_source ctrl_width[1] ctrl_width[0] GND
@@ -572,13 +572,13 @@ XM2 itail itail itail itail sg13_hv_pmos w=20u l=0.5u ng=4 m=1 mm_ok=1
 *.iopin VDPWR
 *.iopin GND
 *.ipin ctrl_source
-XM1 Vd Vg Vs GND sg13_hv_nmos w=10u l=0.5u ng=2 m=1 mm_ok=1
-XM2 Vd_1x Vg Vs GND sg13_hv_nmos w=10u l=0.5u ng=2 m=1 mm_ok=1
-XM3 Vd_2x Vg Vs GND sg13_hv_nmos w=20u l=0.5u ng=4 m=1 mm_ok=1
+XM1 Vd Vg Vs GND sg13_hv_nmos w=10u l=0.5u ng=2
+XM2 Vd_1x Vg Vs GND sg13_hv_nmos w=10u l=0.5u ng=2
+XM3 Vd_2x Vg Vs GND sg13_hv_nmos w=20u l=0.5u ng=4
 x1 GND VDPWR VAPWR ctrl_width[0] Vd_1x Vd mosbius_asw_3v3
 x2 GND VDPWR VAPWR ctrl_width[1] Vd_2x Vd mosbius_asw_3v3
 x3 GND VDPWR VAPWR ctrl_source Vs GND mosbius_asw_3v3
-XM4 Vs Vg Vs GND sg13_hv_nmos w=20u l=0.5u ng=4 m=1 mm_ok=1
+XM4 Vs Vg Vs GND sg13_hv_nmos w=20u l=0.5u ng=4
 .ends
 
 .subckt pmos_prog VAPWR VDPWR Vs Vg Vd ctrl_source ctrl_width[1] ctrl_width[0] GND
@@ -593,10 +593,10 @@ XM4 Vs Vg Vs GND sg13_hv_nmos w=20u l=0.5u ng=4 m=1 mm_ok=1
 x1 GND VDPWR VAPWR ctrl_width[0] Vd_1x Vd mosbius_asw_3v3
 x2 GND VDPWR VAPWR ctrl_width[1] Vd_2x Vd mosbius_asw_3v3
 x3 GND VDPWR VAPWR ctrl_source Vs VAPWR mosbius_asw_3v3
-XM1 Vd Vg Vs Vs sg13_hv_pmos w=30u l=0.5u ng=6 m=1 mm_ok=1
-XM2 Vd_1x Vg Vs Vs sg13_hv_pmos w=30u l=0.5u ng=6 m=1 mm_ok=1
-XM3 Vd_2x Vg Vs Vs sg13_hv_pmos w=60u l=0.5u ng=12 m=1 mm_ok=1
-XM4 Vs Vs Vs Vs sg13_hv_pmos w=20u l=0.5u ng=4 m=1 mm_ok=1
+XM1 Vd Vg Vs Vs sg13_hv_pmos w=30u l=0.5u ng=6
+XM2 Vd_1x Vg Vs Vs sg13_hv_pmos w=30u l=0.5u ng=6
+XM3 Vd_2x Vg Vs Vs sg13_hv_pmos w=60u l=0.5u ng=12
+XM4 Vs Vs Vs Vs sg13_hv_pmos w=20u l=0.5u ng=4
 .ends
 
 .subckt ota_n VAPWR VDPWR inp out inm ctrl_tail[1] ctrl_tail[0] ctrl_diode vbias GND
@@ -609,19 +609,19 @@ XM4 Vs Vs Vs Vs sg13_hv_pmos w=20u l=0.5u ng=4 m=1 mm_ok=1
 *.ipin inp
 *.ipin inm
 *.opin out
-XM1 outb outb VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12 m=1 mm_ok=1
-XM2 out out_gate VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12 m=1 mm_ok=1
+XM1 outb outb VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12
+XM2 out out_gate VAPWR VAPWR sg13_hv_pmos w=60u l=1u ng=12
 x2 GND VDPWR VAPWR ctrl_diode_b outb out_gate mosbius_asw_3v3
 x3 GND VDPWR VAPWR ctrl_diode out out_gate mosbius_asw_3v3
-XM7 ctrl_diode_b ctrl_diode GND GND sg13_lv_nmos w=0.74u l=0.13u ng=1 m=1 mm_ok=1
-XM8 ctrl_diode_b ctrl_diode VDPWR VDPWR sg13_lv_pmos w=1.12u l=0.13u ng=1 m=1 mm_ok=1
-XM3 VAPWR VAPWR VAPWR VAPWR sg13_hv_pmos w=20u l=1u ng=4 m=1 mm_ok=1
-XM4 outb inp itail GND sg13_hv_nmos w=40u l=0.5u ng=8 m=1 mm_ok=1
-XM5 out inm itail GND sg13_hv_nmos w=40u l=0.5u ng=8 m=1 mm_ok=1
-XM6 itail_1x vbias GND GND sg13_hv_nmos w=20u l=1u ng=4 m=1 mm_ok=1
-XM9 itail vbias GND GND sg13_hv_nmos w=20u l=1u ng=4 m=1 mm_ok=1
-XM10 itail_2x vbias GND GND sg13_hv_nmos w=40u l=1u ng=8 m=1 mm_ok=1
+XM7 ctrl_diode_b ctrl_diode GND GND sg13_lv_nmos w=0.74u l=0.13u ng=1
+XM8 ctrl_diode_b ctrl_diode VDPWR VDPWR sg13_lv_pmos w=1.12u l=0.13u ng=1
+XM3 VAPWR VAPWR VAPWR VAPWR sg13_hv_pmos w=20u l=1u ng=4
+XM4 outb inp itail GND sg13_hv_nmos w=40u l=0.5u ng=8
+XM5 out inm itail GND sg13_hv_nmos w=40u l=0.5u ng=8
+XM6 itail_1x vbias GND GND sg13_hv_nmos w=20u l=1u ng=4
+XM9 itail vbias GND GND sg13_hv_nmos w=20u l=1u ng=4
+XM10 itail_2x vbias GND GND sg13_hv_nmos w=40u l=1u ng=8
 x4 GND VDPWR VAPWR ctrl_tail[0] itail_1x itail mosbius_asw_3v3
 x5 GND VDPWR VAPWR ctrl_tail[1] itail_2x itail mosbius_asw_3v3
-XM11 itail itail itail GND sg13_hv_nmos w=10u l=0.5u ng=2 m=1 mm_ok=1
+XM11 itail itail itail GND sg13_hv_nmos w=10u l=0.5u ng=2
 .ends

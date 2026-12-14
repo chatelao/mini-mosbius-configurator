@@ -103,7 +103,7 @@ All 28 `(platform, circuit)` simulations (`4 variants × 7 canonical examples`) 
   [`diff_p` pair / tail], [`120u/0.5u` · `60u/1.0u`], [`180u/0.6u` · `90u/1.2u`], [`120u/0.5u` · `60u/1.0u`],
   [`mirror_n` / `mirror_p`], [`10u/1.0u` · `30u/1.0u`], [`15u/1.2u` · `45u/1.2u`], [`10u/1.0u` · `30u/1.0u`],
   [`ota_n` loads], [`60u/1.0u` (`2` / `1` outs)], [`90u/1.2u` (`2` outs)], [`60u/1.0u` (`1` out)],
-  [Matrix Switch (`N/P`)], [`60u/0.5u` · `120u/0.5u`], [`248u/0.6u` · `592u/0.5u`], [`45u/0.5u` · `90u/0.5u`],
+  [Matrix Switch (`N/P`)], [`60u/0.5u` · `180u/0.5u`], [`248u/0.6u` · `592u/0.5u`], [`24u/0.45u` · `60u/0.40u`],
 )
 
 == Extracted Bus-Row Capacitance & Analog Switch Resistance
@@ -339,8 +339,12 @@ Tests `mirror_p` and `mirror_n` programmed to `ratio=2` (`2 × 100 µA = 200 µA
 2. *Board-Level `VDPWR` Protection (`tt-minimosbius-wing`):*
    Because digital configuration chains (`VDPWR`) drop from `3.3 V` (GF180) to `1.8 V` (SKY130) to `1.2 V` (IHP CMOS5L) while `VAPWR` stays at `3.3 V`–`5.0 V`, carrier boards must track `V_DD,ASIC` ratiometrically so level-shifter inputs (`lv2hv` in GF180/CMOS5L, direct `tt_asw_3v3` in SKY130) never exceed thin-oxide breakdown.
 3. *Known Limitations & Future Work:*
-   - All results reflect nominal `tt` @ `27 °C` with lump-sum Magic bus caps and row coupling caps (no full distributed metal R+C PEX or Monte Carlo mismatch).
+   - All benchmark results reflect nominal `tt` @ `27 °C` with lump-sum Magic bus caps and row coupling caps (no full distributed metal R+C PEX or Monte Carlo mismatch).
    - Silicon bring-up values for `GF180` (`ttboat26`) and `IHP CMOS5L` (`ttihp27a`) remain pending die delivery.
+   - Widening `cfg_bus_ext[1..5]` external-pin switches (`2×`–`3×` parallel `mosbius_asw_3v3`) is deferred to a future floorplan revision because the `2×2` array's `15 µm × 18 µm` switch pitch has no spare area.
+4. *IHP SG13CMOS5L Signoff & PVT Verification (`ttihp27a`):*
+   - *Tapeout Fixes Applied:* Resolved all 4 `antenna.drc` violations on `ui_in[0]` by abutting `sg13cmos5l_antennanp` next to `shift_reg_len8_0` (`0` `main` DRC, `0` `antenna` DRC, `0` max-density violations); fixed `pad_model.sch` floating bulk ties (`VGND`/`VAPWR`) and the `src/project.v` `1.2 V` supply comment.
+   - *5-Corner `lv2hv` + `mosbius_asw_3v3` PVT Sweep:* Passed across `mos_tt` (27°C, `1.2V/3.3V`: `0.741 ns` prop, `0.630 ns` rise, `105.9 Ω` mid `R_on`), `mos_ss` (125°C, `1.08V/3.6V`: `1.731 ns` prop, `1.136 ns` rise, `136.5 Ω`), `mos_ff` (-40°C, `1.32V/3.6V`: `0.447 ns` prop, `0.400 ns` rise, `62.7 Ω`), `mos_sf` (`1.274 ns` prop), and `mos_fs` (`0.964 ns` prop), confirming full rail-to-rail `VOH = VAPWR` switching without `lv2hv` resizing.
 
 #pagebreak()
 
